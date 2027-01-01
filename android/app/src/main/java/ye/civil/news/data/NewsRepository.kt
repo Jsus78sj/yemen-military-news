@@ -26,9 +26,9 @@ data class StoryRecord(val id: String, val content: String, val saved: Boolean)
 data class Story(val article: Article, val saved: Boolean)
 
 @Dao interface NewsDao {
-    @Query("SELECT StoryRow.id, content, Bookmark.id IS NOT NULL AS saved FROM StoryRow LEFT JOIN Bookmark ON StoryRow.id = Bookmark.id WHERE (:savedOnly = 0 OR Bookmark.id IS NOT NULL) AND (:term = '' OR instr(text,:term)>0) ORDER BY published DESC,id DESC")
+    @Query("SELECT StoryRow.id, content, Bookmark.id IS NOT NULL AS saved FROM StoryRow LEFT JOIN Bookmark ON StoryRow.id = Bookmark.id WHERE (:savedOnly = 0 OR Bookmark.id IS NOT NULL) AND (:term = '' OR instr(text,:term)>0) ORDER BY StoryRow.published DESC,StoryRow.id DESC")
     fun observe(term: String, savedOnly: Boolean): Flow<List<StoryRecord>>
-    @Query("SELECT StoryRow.id, content, Bookmark.id IS NOT NULL AS saved FROM StoryRow LEFT JOIN Bookmark ON StoryRow.id = Bookmark.id ORDER BY published DESC,id DESC LIMIT 70")
+    @Query("SELECT StoryRow.id, content, Bookmark.id IS NOT NULL AS saved FROM StoryRow LEFT JOIN Bookmark ON StoryRow.id = Bookmark.id ORDER BY StoryRow.published DESC,StoryRow.id DESC LIMIT 70")
     suspend fun latest(): List<StoryRecord>
     @Query("SELECT * FROM Edition WHERE slot=1") fun editions(): Flow<Edition?>
     @Query("SELECT * FROM Edition WHERE slot=1") suspend fun edition(): Edition?
