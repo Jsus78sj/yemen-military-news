@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.gradle/
+.idea/
+**/build/
+local.properties
+google-services.json
+*.jks
+*.keystore

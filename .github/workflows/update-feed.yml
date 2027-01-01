@@ -1,0 +1,86 @@
+name: Publish daily news edition
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/update-feed.yml']
+concurrency:
+  group: pages-edition
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements-fcm.txt
+      - run: python -m unittest discover -s backend
+      - name: Refresh and persist edition
+        id: refresh
+        run: |
+          set +e
+          python backend/aggregator.py
+          rc=$?
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/feed.json docs/status.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update civilian news edition'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo "fresh=$rc" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: docs
+    outputs:
+      fresh: ${{ steps.refresh.outputs.fresh }}
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deploy
+  digest:
+    needs: [generate, deploy]
+    if: needs.generate.outputs.fresh == '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          ref: main
+      - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements-fcm.txt
+      - run: python backend/fcm_sender.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/sent_alerts.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record daily digest'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

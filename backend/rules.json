@@ -1,0 +1,198 @@
+{
+  "civilian": [
+    "humanitarian aid",
+    "food security",
+    "water supply",
+    "education",
+    "schools",
+    "hospital",
+    "health",
+    "sanitation",
+    "flood",
+    "vaccin",
+    "displacement",
+    "human rights",
+    "culture",
+    "economy",
+    "development",
+    "إغاثة",
+    "إنساني",
+    "صحة",
+    "مياه",
+    "تعليم",
+    "مدرسة",
+    "مدارس",
+    "مستشفى",
+    "لقاح",
+    "نزوح",
+    "فيضانات",
+    "تراث",
+    "اقتصاد",
+    "تنمية",
+    "خدمات"
+  ],
+  "regions": {
+    "abyan": {
+      "name": "أبين",
+      "aliases": [
+        "Abyan",
+        "أبين"
+      ]
+    },
+    "aden": {
+      "name": "عدن",
+      "aliases": [
+        "Aden",
+        "عدن"
+      ]
+    },
+    "amran": {
+      "name": "عمران",
+      "aliases": [
+        "'Amran",
+        "عمران"
+      ]
+    },
+    "al_bayda": {
+      "name": "البيضاء",
+      "aliases": [
+        "Al Bayda'",
+        "البيضاء"
+      ]
+    },
+    "al_dhale": {
+      "name": "الضالع",
+      "aliases": [
+        "Ad Dali'",
+        "الضالع",
+        "Dhale"
+      ]
+    },
+    "dhamar": {
+      "name": "ذمار",
+      "aliases": [
+        "Dhamar",
+        "ذمار"
+      ]
+    },
+    "hadramaut": {
+      "name": "حضرموت",
+      "aliases": [
+        "Hadramawt",
+        "حضرموت",
+        "Hadramaut"
+      ]
+    },
+    "hajjah": {
+      "name": "حجة",
+      "aliases": [
+        "Hajjah",
+        "حجة"
+      ]
+    },
+    "al_hudaydah": {
+      "name": "الحديدة",
+      "aliases": [
+        "Al Hudaydah",
+        "الحديدة",
+        "Hodeidah",
+        "Hudaydah"
+      ]
+    },
+    "ibb": {
+      "name": "إب",
+      "aliases": [
+        "Ibb",
+        "إب"
+      ]
+    },
+    "al_jawf": {
+      "name": "الجوف",
+      "aliases": [
+        "Al Jawf",
+        "الجوف"
+      ]
+    },
+    "lahij": {
+      "name": "لحج",
+      "aliases": [
+        "Lahij",
+        "لحج"
+      ]
+    },
+    "marib": {
+      "name": "مأرب",
+      "aliases": [
+        "Ma'rib",
+        "مأرب",
+        "Marib",
+        "مارب"
+      ]
+    },
+    "al_mahrah": {
+      "name": "المهرة",
+      "aliases": [
+        "Al Mahrah",
+        "المهرة"
+      ]
+    },
+    "al_mahwit": {
+      "name": "المحويت",
+      "aliases": [
+        "Al Mahwit",
+        "المحويت"
+      ]
+    },
+    "raymah": {
+      "name": "ريمة",
+      "aliases": [
+        "Raymah",
+        "ريمة"
+      ]
+    },
+    "amanat_al_asimah": {
+      "name": "أمانة العاصمة",
+      "aliases": [
+        "Amanat Al Asimah",
+        "أمانة العاصمة"
+      ]
+    },
+    "sadah": {
+      "name": "صعدة",
+      "aliases": [
+        "Sa'dah",
+        "صعدة"
+      ]
+    },
+    "shabwah": {
+      "name": "شبوة",
+      "aliases": [
+        "Shabwah",
+        "شبوة"
+      ]
+    },
+    "sanaa": {
+      "name": "صنعاء",
+      "aliases": [
+        "Sana'a",
+        "صنعاء",
+        "Sanaa"
+      ]
+    },
+    "socotra": {
+      "name": "سقطرى",
+      "aliases": [
+        "Socotra",
+        "سقطرى"
+      ]
+    },
+    "taiz": {
+      "name": "تعز",
+      "aliases": [
+        "Ta'izz",
+        "تعز",
+        "Taiz"
+      ]
+    }
+  }
+}

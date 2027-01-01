@@ -1,0 +1,6 @@
+boundaryID: YEM-ADM1-1903620
+boundarySource: Natural Earth Admin 1 States and Provinces, 1:10m v5.1.1 (2022), generalized governorate and capital municipality lines. https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/, U.S. Department of State, World Polygons v11.4 beta (2025-02-24), public-domain national outline and island footprints. https://data.geodata.state.gov/waf/iso/worldpolygons.xml
+boundaryLicense: Public Domain
+licenseSource: https://www.naturalearthdata.com/about/terms-of-use/
+simplifiedGeometryGeoJSON: https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/YEM/ADM1/geoBoundaries-YEM-ADM1_simplified.geojson
+Simplified further in the app. Not a legal boundary reference.
