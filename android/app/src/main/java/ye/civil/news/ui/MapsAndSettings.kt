@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -28,10 +29,12 @@ import ye.civil.news.domain.Preferences
 import ye.civil.news.domain.Region
 
 private class Projection(w: Float, h: Float, zoom: Float, private val drag: Offset) {
-    private val base = minOf(w / 12f, h / 8f) * zoom
+    // Includes every bundled island (41.83–54.54 E, 12.11–19.00 N) and room for badges.
+    private val base = minOf(w / 14.0f, h / 8.0f) * zoom
     private val origin = Offset(w / 2, h / 2)
-    fun screen(lon: Float, lat: Float) = origin + drag + Offset((lon - 48.5f) * base, (16f - lat) * base)
-    fun geo(p: Offset): Offset = (p - origin - drag).let { Offset(48.5f + it.x / base, 16f - it.y / base) }
+    private val center = Offset(48.1846f, 15.5536f)
+    fun screen(lon: Float, lat: Float) = origin + drag + Offset((lon - center.x) * base, (center.y - lat) * base)
+    fun geo(p: Offset): Offset = (p - origin - drag).let { Offset(center.x + it.x / base, center.y - it.y / base) }
 }
 internal fun contains(ring: List<List<Float>>, p: Offset): Boolean {
     if (ring.size < 3) return false
@@ -66,7 +69,7 @@ internal fun contains(ring: List<List<Float>>, p: Offset): Boolean {
             TextButton(onClick = { zoom.floatValue = (zoom.floatValue * 1.25f).coerceAtMost(5f) }) { Text("تكبير") }
             TextButton(onClick = { zoom.floatValue = (zoom.floatValue / 1.25f).coerceAtLeast(1f) }) { Text("تصغير") }
         }
-        Canvas(Modifier.weight(1f).fillMaxWidth().pointerInput(regions) {
+        Canvas(Modifier.weight(1f).fillMaxWidth().clipToBounds().pointerInput(regions) {
             detectTransformGestures { centroid, pan, scale, _ ->
                 val old = zoom.floatValue
                 val next = (old * scale).coerceIn(1f, 5f)
