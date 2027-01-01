@@ -51,7 +51,7 @@ jobs:
           trap 'rm -f "$KEYSTORE_PATH" app/google-services.json' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
           printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
-          ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease -PnewsVersionCode="$code" -PnewsVersionName="$version"
+          bash ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease -PnewsVersionCode="$code" -PnewsVersionName="$version"
           apk=app/build/outputs/apk/release/app-release.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
           stat -c '%s bytes' "$apk"
