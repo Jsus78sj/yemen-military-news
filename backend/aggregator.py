@@ -108,6 +108,19 @@ def article(item, source, end):
             'urgency': 'normal', 'related_sources': []}
 
 
+def wordpress_items(content):
+    payload = loads(content)
+    if not isinstance(payload, list):
+        raise ValueError('unrecognized_wordpress_feed')
+    for post in payload:
+        if not isinstance(post, dict):
+            continue
+        title, excerpt = post.get('title'), post.get('excerpt')
+        yield {'title': title.get('rendered', '') if isinstance(title, dict) else '',
+               'summary': excerpt.get('rendered', '') if isinstance(excerpt, dict) else '',
+               'link': post.get('link', ''), 'published': post.get('date_gmt')}
+
+
 def fetch(source, end):
     try:
         with requests.get(source['url'], timeout=(8, 8), stream=True, headers={'User-Agent': 'YemenCivilNews/1.0 (public feed reader)'}) as response:
@@ -121,6 +134,10 @@ def fetch(source, end):
             payload = loads(content)
             # GDELT only supplies discovery time, not verified publication time. Keep it out of the edition.
             return [], {'state': 'discovery_only', 'fetched': len(payload.get('articles', [])), 'accepted': 0}
+        if source['kind'] == 'wordpress':
+            records = list(wordpress_items(content))
+            items = [a for i in records if (a := article(i, source, end))]
+            return items, {'state': 'ok', 'fetched': len(records), 'accepted': len(items)}
         parsed = feedparser.parse(bytes(content))
         if not parsed.version:
             raise ValueError('unrecognized_feed')

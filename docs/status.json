@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T03:19:23Z",
+  "checked_at": "2027-01-01T03:35:51Z",
   "partial": true,
   "sources": {
     "google-civil": {
@@ -7,52 +7,59 @@
       "state": "ok",
       "fetched": 100,
       "accepted": 7,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "google-ar": {
       "name": "Google News",
       "state": "ok",
       "fetched": 100,
       "accepted": 5,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "reliefweb": {
       "name": "ReliefWeb",
       "state": "ok",
       "fetched": 20,
       "accepted": 7,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "saba": {
       "name": "سبأ",
       "state": "ok",
       "fetched": 20,
       "accepted": 0,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "adengad": {
       "name": "عدن الغد",
       "state": "ok",
       "fetched": 25,
       "accepted": 0,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "newsyemen": {
       "name": "نيوزيمن",
       "state": "ok",
       "fetched": 50,
       "accepted": 9,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "yemenmonitor": {
       "name": "يمن مونيتور",
       "state": "ok",
-      "fetched": 10,
-      "accepted": 0,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "fetched": 75,
+      "accepted": 6,
+      "last_success_at": "2027-01-01T03:35:51Z"
     },
     "gdelt": {
       "name": "GDELT",
+      "state": "error",
+      "error": "ReadTimeout",
+      "http_status": null,
+      "last_success_at": null
+    },
+    "gdelt-ar": {
+      "name": "GDELT (العربية)",
       "state": "error",
       "error": "ReadTimeout",
       "http_status": null,
@@ -63,7 +70,7 @@
       "state": "ok",
       "fetched": 50,
       "accepted": 6,
-      "last_success_at": "2027-01-01T03:19:23Z"
+      "last_success_at": "2027-01-01T03:35:51Z"
     }
   }
 }

@@ -1,11 +1,62 @@
 [
-  {"id":"google-civil","name":"Google News","kind":"rss","url":"https://news.google.com/rss/search?q=Yemen+humanitarian+OR+health+OR+education&hl=en&gl=US&ceid=US:en"},
-  {"id":"google-ar","name":"Google News","kind":"rss","url":"https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%8A%D9%85%D9%86+%D8%B5%D8%AD%D8%A9+OR+%D8%AA%D8%B9%D9%84%D9%8A%D9%85+OR+%D8%A5%D8%BA%D8%A7%D8%AB%D8%A9&hl=ar&gl=YE&ceid=YE:ar"},
-  {"id":"reliefweb","name":"ReliefWeb","kind":"rss","url":"https://reliefweb.int/updates/rss.xml?search=yemen"},
-  {"id":"saba","name":"سبأ","kind":"rss","url":"https://www.sabanew.net/rss.php?lang=ar"},
-  {"id":"adengad","name":"عدن الغد","kind":"rss","url":"https://adengad.net/feed"},
-  {"id":"newsyemen","name":"نيوزيمن","kind":"rss","url":"https://newsyemen.net/rss.php"},
-  {"id":"yemenmonitor","name":"يمن مونيتور","kind":"rss","url":"https://yemenmonitor.com/feed"},
-  {"id":"gdelt","name":"GDELT","kind":"gdelt","url":"https://api.gdeltproject.org/api/v2/doc/doc?query=yemen%20%28humanitarian%20OR%20education%20OR%20health%29&mode=artlist&format=json&maxrecords=50&timespan=1week"},
-  {"id":"2dec","name":"وكالة 2 ديسمبر","kind":"rss","url":"https://www.2dec.net/rss.xml"}
+  {
+    "id": "google-civil",
+    "name": "Google News",
+    "kind": "rss",
+    "url": "https://news.google.com/rss/search?q=Yemen+humanitarian+OR+health+OR+education&hl=en&gl=US&ceid=US:en"
+  },
+  {
+    "id": "google-ar",
+    "name": "Google News",
+    "kind": "rss",
+    "url": "https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%8A%D9%85%D9%86+%D8%B5%D8%AD%D8%A9+OR+%D8%AA%D8%B9%D9%84%D9%8A%D9%85+OR+%D8%A5%D8%BA%D8%A7%D8%AB%D8%A9&hl=ar&gl=YE&ceid=YE:ar"
+  },
+  {
+    "id": "reliefweb",
+    "name": "ReliefWeb",
+    "kind": "rss",
+    "url": "https://reliefweb.int/updates/rss.xml?search=yemen"
+  },
+  {
+    "id": "saba",
+    "name": "سبأ",
+    "kind": "rss",
+    "url": "https://www.sabanew.net/rss.php?lang=ar"
+  },
+  {
+    "id": "adengad",
+    "name": "عدن الغد",
+    "kind": "rss",
+    "url": "https://adengad.net/feed"
+  },
+  {
+    "id": "newsyemen",
+    "name": "نيوزيمن",
+    "kind": "rss",
+    "url": "https://newsyemen.net/rss.php"
+  },
+  {
+    "id": "yemenmonitor",
+    "name": "يمن مونيتور",
+    "kind": "wordpress",
+    "url": "https://yemenmonitor.com/wp-json/wp/v2/posts?per_page=75&_fields=title,excerpt,link,date_gmt"
+  },
+  {
+    "id": "gdelt",
+    "name": "GDELT",
+    "kind": "gdelt",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=yemen%20%28humanitarian%20OR%20education%20OR%20health%29&mode=artlist&format=json&maxrecords=50&timespan=1week"
+  },
+  {
+    "id": "gdelt-ar",
+    "name": "GDELT (العربية)",
+    "kind": "gdelt",
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=yemen%20sourcelang%3Aarabic&mode=artlist&format=json&maxrecords=30&timespan=1week"
+  },
+  {
+    "id": "2dec",
+    "name": "وكالة 2 ديسمبر",
+    "kind": "rss",
+    "url": "https://www.2dec.net/rss.xml"
+  }
 ]

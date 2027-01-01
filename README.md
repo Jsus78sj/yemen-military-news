@@ -33,4 +33,4 @@ python3 backend/aggregator.py
 python3 backend/fcm_sender.py
 ```
 
-`backend/sources.json` للمصادر، `backend/rules.json` للمطابقة المدنية والمحافظات، و`docs/status.json` لحالة كل مصدر. تعطل مصدر لا يوقف الباقي، وتعطل جميع الخلاصات يبقي آخر نسخة. GDELT مصدر رصد لصحة الوصول فقط لأن توقيت الاكتشاف ليس توقيت النشر؛ لا تدخل مادته غير المؤرخة في النسخة. استُخدمت حدود المحافظات من [geoBoundaries gbOpen](https://www.geoboundaries.org/api/current/gbOpen/YEM/ADM1/) بترخيص البيانات العامة الموضح في `docs/map-attribution.txt`. الخريطة تبسيط لغرض التصفح وليست مرجعًا قانونيًا للحدود.
+`backend/sources.json` لمصادر RSS وWordPress وGDELT، `backend/rules.json` للمطابقة المدنية والمحافظات، و`docs/status.json` لحالة كل مصدر. تعطل مصدر لا يوقف الباقي، وتعطل جميع الخلاصات يبقي آخر نسخة. GDELT مصدر رصد لصحة الوصول فقط لأن توقيت الاكتشاف ليس توقيت النشر؛ لا تدخل مادته غير المؤرخة في النسخة. استُخدمت حدود المحافظات من [geoBoundaries gbOpen](https://www.geoboundaries.org/api/current/gbOpen/YEM/ADM1/) بترخيص البيانات العامة الموضح في `docs/map-attribution.txt`. الخريطة تبسيط لغرض التصفح وليست مرجعًا قانونيًا للحدود.

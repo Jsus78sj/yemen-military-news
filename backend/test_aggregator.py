@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timedelta
-from aggregator import UTC, article, clean_url, merge, normalize, stamp, window
+from aggregator import UTC, article, clean_url, merge, normalize, stamp, window, wordpress_items
 
 
 class DigestTests(unittest.TestCase):
@@ -21,6 +21,12 @@ class DigestTests(unittest.TestCase):
         a = self.sample(self.start)
         b = self.sample(self.start, 'https://example.net/b')
         self.assertEqual(merge([a], [b, b])[0]['related_sources'], [{'source': 'Test', 'url': 'https://example.net/b'}])
+
+    def test_wordpress_keeps_verified_utc_date_and_sanitizes_excerpt(self):
+        raw = '[{"title":{"rendered":"New hospital opens"},"excerpt":{"rendered":"<b>Public health</b> report"},"link":"https://example.org/a","date_gmt":"2026-12-30T14:00:00"}]'
+        row = article(next(wordpress_items(raw)), self.source, self.end)
+        self.assertEqual(row['summary'], 'Public health report')
+        self.assertEqual(row['published_at'], '2026-12-30T14:00:00Z')
 
     def test_input_cleaning(self):
         self.assertEqual(normalize('آمَالٌ'), 'امال')
