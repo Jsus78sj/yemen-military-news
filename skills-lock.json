@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "compose-performance": {
+      "commit": "4eb304e1f83ca20f1ab71c0d033179d4695df72e",
+      "computedHash": "7a4498e6290c622c33dfe754ed5d7ece742a56e40a521e405405c76134e68a84",
+      "skillPath": "skills/compose-performance/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "compose-state-and-effects": {
+      "commit": "4eb304e1f83ca20f1ab71c0d033179d4695df72e",
+      "computedHash": "a48a45e22b24f69ba889bbe897c2a7c62c9037a75e9b88fede629abdb8b1d64f",
+      "skillPath": "skills/compose-state-and-effects/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "edge-to-edge": {
+      "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "computedHash": "954c391ab845f97ce160c04c3944d6c6da3c7ad0385970353b314ee2a3aabea2",
+      "skillPath": "system/edge-to-edge/SKILL.md",
+      "source": "android/skills",
+      "sourceType": "github"
+    },
+    "firebase-basics": {
+      "commit": "0cda37b501bfe644b95e821bbf872de4f6efe820",
+      "computedHash": "07600b6684ce11f609ce62eb9fef9b2ef031fdeee991674569429cf6bae117f6",
+      "skillPath": "skills/firebase-basics/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "glance-canonical-layouts": {
+      "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "computedHash": "993df5ef460d38c0e59569fe7268e425111a6b30b0f80739976894eef1c96bb1",
+      "skillPath": "system/glance-canonical-layouts/SKILL.md",
+      "source": "android/skills",
+      "sourceType": "github"
+    },
+    "kotlin-concurrency-and-flow": {
+      "commit": "4eb304e1f83ca20f1ab71c0d033179d4695df72e",
+      "computedHash": "c5c2848459437d40695dde37d749d3f1956fbd54b1fcc88b3987be7f23947d59",
+      "skillPath": "skills/kotlin-concurrency-and-flow/SKILL.md",
+      "source": "chrisbanes/skills",
+      "sourceType": "github"
+    },
+    "navigation-3": {
+      "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "computedHash": "cb809fe88c77eb2a6cf6411273f1bcd057254398268eda4db578b550141f00ad",
+      "skillPath": "navigation/navigation-3/SKILL.md",
+      "source": "android/skills",
+      "sourceType": "github"
+    },
+    "r8-analyzer": {
+      "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "computedHash": "de7466e48ff5bfa5fc430652a0fc8c60f3d84f651d7f48d0ad2eed9bdfc6f62f",
+      "skillPath": "performance/r8-analyzer/SKILL.md",
+      "source": "android/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
