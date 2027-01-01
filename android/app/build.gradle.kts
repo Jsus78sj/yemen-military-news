@@ -20,6 +20,7 @@ require(URI(baseUrl).scheme == "https" && URI(baseUrl).host != null && '"' !in b
 android {
     namespace = "ye.civil.news"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
     defaultConfig {
         applicationId = "ye.civil.news"
         minSdk = 26
@@ -55,6 +56,7 @@ ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.11.01"))
     implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.fragment:fragment:1.8.9")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui-tooling-preview")

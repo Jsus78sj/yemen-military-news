@@ -44,9 +44,19 @@ class NewsViewModel(app: Application) : AndroidViewModel(app) {
         if (_status.value.syncing) return
         _status.update { it.copy(syncing = true, error = null) }
         viewModelScope.launch {
-            try { repo.refresh(); updateNewsWidgets(getApplication<Application>()) }
+            try {
+                try { repo.initializeOffline() }
+                catch (e: CancellationException) { throw e }
+                catch (e: Exception) { android.util.Log.w("NewsSync", "Bundled edition unavailable: ${e.javaClass.simpleName}") }
+                repo.refresh()
+                runCatching { updateNewsWidgets(getApplication<Application>()) }.onFailure { if (it is CancellationException) throw it }
+            }
             catch (e: CancellationException) { throw e }
-            catch (_: Exception) { _status.update { it.copy(error = "تعذر تحديث النسخة. يمكنك قراءة الأخبار المخزنة.") } }
+            catch (e: Exception) {
+                val detail = if (e is java.io.IOException && e.message?.matches(Regex("HTTP [0-9]{3}")) == true) e.message else e.javaClass.simpleName
+                android.util.Log.w("NewsSync", "Network edition unavailable: $detail")
+                _status.update { it.copy(error = "تعذر الاتصال بالمصدر. تظهر النسخة المحفوظة إن توفرت.") }
+            }
             finally { _status.update { it.copy(syncing = false) } }
         }
     }

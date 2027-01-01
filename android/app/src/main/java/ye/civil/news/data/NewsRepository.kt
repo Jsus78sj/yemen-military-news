@@ -13,6 +13,7 @@ import okhttp3.Request
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okio.Buffer
 import ye.civil.news.BuildConfig
+import ye.civil.news.R
 import ye.civil.news.domain.*
 import java.time.Instant
 import java.time.LocalDate
@@ -74,13 +75,7 @@ class NewsRepository(context: Context) {
                 if (response.code == 304 && cache != null) return@use null
                 if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
                 val feed = json.decodeFromString<Feed>(read(response.body ?: throw IOException("Empty feed"), 2_000_000))
-                val day = LocalDate.parse(feed.editionDate)
-                require(day <= LocalDate.now(ZoneOffset.UTC).minusDays(2))
-                val cutoff = day.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC)
-                val rows = feed.articles.take(150).filter { a ->
-                    a.id.matches(Regex("[a-f0-9]{12}")) && Instant.parse(a.publishedAt) < cutoff && secureUrl(a.url)
-                }.map { StoryRow(it.id, it.publishedAt, indexed("${it.title} ${it.summary} ${it.regionName} ${it.source}"), json.encodeToString(it)) }
-                rows to Edition(tag = response.header("ETag"), date = feed.editionDate, refreshed = feed.updatedAt, counts = json.encodeToString(feed.counts))
+                decodedEdition(feed, response.header("ETag"))
             }
         }
         if (result != null) db.withTransaction {
@@ -90,6 +85,28 @@ class NewsRepository(context: Context) {
                 dao.prune()
             }
         }
+    }
+    suspend fun initializeOffline() = lock.withLock {
+        if (dao.edition() != null) return@withLock
+        val feed = withContext(Dispatchers.IO) {
+            app.resources.openRawResource(R.raw.seed_feed).bufferedReader().use { json.decodeFromString<Feed>(it.readText()) }
+        }
+        val (rows, edition) = decodedEdition(feed, null)
+        db.withTransaction {
+            if (dao.edition() == null) {
+                dao.upsert(rows)
+                dao.putEdition(edition)
+            }
+        }
+    }
+    private fun decodedEdition(feed: Feed, tag: String?): Pair<List<StoryRow>, Edition> {
+        val day = LocalDate.parse(feed.editionDate)
+        val cutoff = day.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC)
+        require(day <= LocalDate.now(ZoneOffset.UTC).minusDays(2)) { "Edition is not closed" }
+        val rows = feed.articles.take(150).filter { a ->
+            a.id.matches(Regex("[a-f0-9]{12}")) && Instant.parse(a.publishedAt) < cutoff && secureUrl(a.url)
+        }.map { StoryRow(it.id, it.publishedAt, indexed("${it.title} ${it.summary} ${it.regionName} ${it.source}"), json.encodeToString(it)) }
+        return rows to Edition(tag = tag, date = feed.editionDate, refreshed = feed.updatedAt, counts = json.encodeToString(feed.counts))
     }
     private fun read(body: okhttp3.ResponseBody, limit: Long): String {
         val source = body.source()
