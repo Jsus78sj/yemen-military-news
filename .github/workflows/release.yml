@@ -66,13 +66,14 @@ jobs:
         run: |
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
-          if gh release view "$tag" >/tmp/existing-release.json; then
+          if gh release view "$tag" --json tagName >/tmp/existing-release.json; then
             gh release upload "$tag" "$RUNNER_TEMP/app-release.apk" --clobber
           else
             gh release create "$tag" "$RUNNER_TEMP/app-release.apk" --verify-tag --title "$tag" --generate-notes
           fi
-          export APK_URL=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name=="app-release.apk") | .url')
-          test -n "$APK_URL"
+          APK_URL=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | select(.name=="app-release.apk") | .browser_download_url')
+          [[ "$APK_URL" == https://github.com/*/releases/download/*/app-release.apk ]]
+          export APK_URL
           git fetch origin main
           git switch -C main origin/main
           python3 -c 'import json,os; from pathlib import Path; Path("docs/version.json").write_text(json.dumps(dict(version_code=int(os.environ["NEWS_CODE"]),version_name=os.environ["NEWS_VERSION"],download_url=os.environ["APK_URL"]),indent=2)+"\n")'
