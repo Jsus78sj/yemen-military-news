@@ -1,55 +1,55 @@
 {
-  "checked_at": "2027-01-01T15:11:38Z",
+  "checked_at": "2027-01-02T13:56:29Z",
   "partial": true,
   "sources": {
     "google-civil": {
       "name": "Google News",
       "state": "ok",
       "fetched": 100,
-      "accepted": 7,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "accepted": 8,
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "google-ar": {
       "name": "Google News",
       "state": "ok",
       "fetched": 100,
-      "accepted": 6,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "accepted": 7,
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "reliefweb": {
       "name": "ReliefWeb",
       "state": "ok",
       "fetched": 20,
-      "accepted": 7,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "accepted": 8,
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "saba": {
       "name": "سبأ",
       "state": "ok",
       "fetched": 20,
       "accepted": 0,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "adengad": {
       "name": "عدن الغد",
       "state": "ok",
       "fetched": 25,
       "accepted": 0,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "newsyemen": {
       "name": "نيوزيمن",
       "state": "ok",
       "fetched": 50,
-      "accepted": 7,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "accepted": 6,
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "yemenmonitor": {
       "name": "يمن مونيتور",
       "state": "ok",
       "fetched": 75,
-      "accepted": 6,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "accepted": 3,
+      "last_success_at": "2027-01-02T13:56:29Z"
     },
     "gdelt": {
       "name": "GDELT",
@@ -69,8 +69,8 @@
       "name": "وكالة 2 ديسمبر",
       "state": "ok",
       "fetched": 50,
-      "accepted": 5,
-      "last_success_at": "2027-01-01T15:11:38Z"
+      "accepted": 3,
+      "last_success_at": "2027-01-02T13:56:29Z"
     }
   }
 }

@@ -1,18 +1,18 @@
 {
-  "updated_at": "2027-01-01T15:11:38Z",
-  "edition_date": "2026-12-30",
+  "updated_at": "2027-01-02T13:56:29Z",
+  "edition_date": "2026-12-31",
   "region_stats_24h": {
     "abyan": 0,
-    "aden": 0,
+    "aden": 1,
     "amran": 0,
     "al_bayda": 0,
-    "al_dhale": 1,
+    "al_dhale": 0,
     "dhamar": 0,
     "hadramaut": 0,
     "hajjah": 0,
     "al_hudaydah": 0,
     "ibb": 0,
-    "al_jawf": 1,
+    "al_jawf": 0,
     "lahij": 0,
     "marib": 0,
     "al_mahrah": 0,
@@ -23,9 +23,79 @@
     "shabwah": 0,
     "sanaa": 0,
     "socotra": 0,
-    "taiz": 3
+    "taiz": 1
   },
   "articles": [
+    {
+      "id": "e849a7c8d9f4",
+      "title": "مكتب شؤون الحصار بتعز: مليشيا الحوثي تستهدف سيارة إسعاف وترفع حصيلة الاستهدافات إلى 10",
+      "summary": "قال مكتب شؤون الحصار بمحافظة تعز، الخميس، إن مليشيا الحوثي الإرهابية استهدفت سيارة إسعاف كانت تقل جرحى مدنيين أثناء توجهها من منطقة مشرعة وحدنان إلى أحد مستشفيات المدينة.وأوضح المكتب، في بيان مقتضب، أن استهداف الإسعاف يرفع عدد سيارات الإسعا",
+      "source": "وكالة 2 ديسمبر",
+      "url": "https://www.2dec.net/news85865.html",
+      "image": "https://www.2dec.net/uploads/news/6b36b341ac3c1.webp",
+      "published_at": "2026-12-31T19:55:52Z",
+      "region_id": "taiz",
+      "region_name": "تعز",
+      "category": "أخبار مدنية",
+      "urgency": "normal",
+      "related_sources": []
+    },
+    {
+      "id": "ef542bef6983",
+      "title": "اليمن.. التعليم العالي تلغي اختبارات المفاضلة للمنح الدراسية وتعتمد معدل الثانوية العامة - وكالة خبر للأنباء",
+      "summary": "اليمن.. التعليم العالي تلغي اختبارات المفاضلة للمنح الدراسية وتعتمد معدل الثانوية العامة وكالة خبر للأنباء",
+      "source": "وكالة خبر للأنباء",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9BZVFYSjVDLXhlclEyQk5vQTFDNDItTUJXSWN5bDRNMUo2M3pyVDhzb1JhV2staVVna3JJLWJ6RWdGTTlpR0FoWVM4MkpKdy1GM045YlFsUQ?oc=5",
+      "image": "",
+      "published_at": "2026-12-31T18:13:06Z",
+      "region_id": "yemen",
+      "region_name": "اليمن",
+      "category": "أخبار مدنية",
+      "urgency": "normal",
+      "related_sources": []
+    },
+    {
+      "id": "285d203a36d1",
+      "title": "التعليم العالي تلغي اختبارات المفاضلة للمنح الخارجية وتعتمد معدل الثانوية",
+      "summary": "أعلنت وزارة التعليم العالي والبحث العلمي، اليوم الخميس، إلغاء اختبارات المفاضلة للطلبة المتقدمين للمنح الدراسية الخارجية للعام الجامعي 2027/2028، واعتماد معدل الثانوية العامة معياراً أساسياً للتنافس على منح البكالوريوس.وقالت الوزارة، في بيا",
+      "source": "وكالة 2 ديسمبر",
+      "url": "https://www.2dec.net/news85849.html",
+      "image": "https://www.2dec.net/uploads/news/6b365a706463e.webp",
+      "published_at": "2026-12-31T13:36:57Z",
+      "region_id": "yemen",
+      "region_name": "اليمن",
+      "category": "أخبار مدنية",
+      "urgency": "normal",
+      "related_sources": []
+    },
+    {
+      "id": "2c11cead46b1",
+      "title": "أخبار وتقارير - الأمم المتحدة: أدنى تمويل لخطة إغاثة اليمن منذ 11 عاماً بعجز يتجاوز 74% - عدن الغد",
+      "summary": "أخبار وتقارير - الأمم المتحدة: أدنى تمويل لخطة إغاثة اليمن منذ 11 عاماً بعجز يتجاوز 74% عدن الغد",
+      "source": "عدن الغد",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBlNElOMUhLRm9YenVDLWxud3BLVnZRN2R3UTh6d2JCaVBrTUE1NHE2dkhiRXVZQUtCUldKUnRLaDBXMUEtOEpadU93?oc=5",
+      "image": "",
+      "published_at": "2026-12-31T06:18:00Z",
+      "region_id": "aden",
+      "region_name": "عدن",
+      "category": "أخبار مدنية",
+      "urgency": "normal",
+      "related_sources": []
+    },
+    {
+      "id": "4750c0b08313",
+      "title": "Urgent evacuation of patients as airstrikes damage Mokha General Hospital in Yemen",
+      "summary": "Country: Yemen Source: Médecins Sans Frontières 30 December, 2026 - Médecins Sans Frontières / Doctors Without Borders (MSF) is deeply concerned following airstrikes in the vicinity of Mokha General Hospital during the night of 28 December ",
+      "source": "ReliefWeb - Updates",
+      "url": "https://reliefweb.int/report/yemen/urgent-evacuation-patients-airstrikes-damage-mokha-general-hospital-yemen",
+      "image": "",
+      "published_at": "2026-12-31T01:58:01Z",
+      "region_id": "yemen",
+      "region_name": "اليمن",
+      "category": "أخبار مدنية",
+      "urgency": "normal",
+      "related_sources": []
+    },
     {
       "id": "a7057de28db1",
       "title": "Yemeni Government Holds Houthis Responsible for Shelling Residential Neighborhood in Taiz, Demands Accountability",
@@ -108,7 +178,12 @@
       "region_name": "اليمن",
       "category": "أخبار مدنية",
       "urgency": "normal",
-      "related_sources": []
+      "related_sources": [
+        {
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbEJ5T2c5LVYzLTZQcFNBU09HNTQwQ1JuYUFybi1EdkZTWTlWMDRBd19abjhrbFRTejF2LXRGNTNqWHUyZnZRRWxEZWMxZ2Q4QlpsdjY0TmVFZHJQMlB2Qk8xaEx4WmEyMkRyb0dJWjJHdnVLTGkwcFdnV2ZxMTlFdlQ5MDR0YVd3ZnZjNFBZWjZya2xaX0hEaTMtNFYwNXhKOUZfRmZPVDJCRkMwdDdPTFdOY2gxNjhtZkQw?oc=5"
+        }
+      ]
     },
     {
       "id": "8eae06a974f4",
@@ -541,6 +616,20 @@
       "related_sources": []
     },
     {
+      "id": "95f7fb9b0bf6",
+      "title": "Strengthening early warning systems to detect health emergencies in Yemen - World Health Organization (WHO)",
+      "summary": "Strengthening early warning systems to detect health emergencies in Yemen World Health Organization (WHO)",
+      "source": "World Health Organization (WHO)",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQN3dOR1hFb01jLVZObWRfOGhDeEkwaU1VUDFPZzVtWmR3bUJjQjJ4UlAtTm9Qd0hBZmRYMldWcjA1UXVZbnNNWDI3LWtscnozVVhncm9GM3hZNVo3ak8tQW1yWm1mdFF4VHkyemlqQXEyME5DYUllZFJ6RHVUS1BvYVZxeXI3dFpaZXMzQ1lLSEY4LXlzSmp0cHoxOWFUY3ozZmVTYTlXbFAtc243Qm1YYWtfQ0ZsRUVT?oc=5",
+      "image": "",
+      "published_at": "2026-12-21T02:04:18Z",
+      "region_id": "yemen",
+      "region_name": "اليمن",
+      "category": "أخبار مدنية",
+      "urgency": "normal",
+      "related_sources": []
+    },
+    {
       "id": "d280833fd628",
       "title": "حين تصبح المدارس في مرمى العدوان.. من يحمي أطفال اليمن وحقهم في التعليم؟ - ٢٦ سبتمبر نت",
       "summary": "حين تصبح المدارس في مرمى العدوان.. من يحمي أطفال اليمن وحقهم في التعليم؟ ٢٦ سبتمبر نت",
@@ -578,20 +667,6 @@
       "published_at": "2026-12-12T08:00:00Z",
       "region_id": "yemen",
       "region_name": "اليمن",
-      "category": "أخبار مدنية",
-      "urgency": "normal",
-      "related_sources": []
-    },
-    {
-      "id": "af4459464552",
-      "title": "مسؤول أممي يدق ناقوس الخطر في اليمن.. قيود تعرقل إغاثة تعز ونساء يلدن على الطرق وسط انهيار خدمات الحماية - المشهد اليمني",
-      "summary": "مسؤول أممي يدق ناقوس الخطر في اليمن.. قيود تعرقل إغاثة تعز ونساء يلدن على الطرق وسط انهيار خدمات الحماية المشهد اليمني",
-      "source": "المشهد اليمني",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12VTh6eWRhLXF4Qm5jR3hFc0pQNHYtMG5ON2FtUWFPSzdXNTk3VllLMU9KbFNEb0l0b3lPaTE5Q0ljNHBsZFZzUnREUHJoZTg?oc=5",
-      "image": "",
-      "published_at": "2026-12-10T08:00:00Z",
-      "region_id": "taiz",
-      "region_name": "تعز",
       "category": "أخبار مدنية",
       "urgency": "normal",
       "related_sources": []
